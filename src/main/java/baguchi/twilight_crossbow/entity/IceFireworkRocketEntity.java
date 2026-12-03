@@ -119,7 +119,7 @@ public class IceFireworkRocketEntity extends FireworkRocketEntity {
      */
     @Override
     public void handleEntityEvent(byte id) {
-        if (id == 17 && this.level().isClientSide) {
+        if (id == 17 && this.level().isClientSide()) {
             Vec3 vec3 = this.getDeltaMovement();
             createIceFireworks(this.getX(), this.getY(), this.getZ(), vec3.x, vec3.y, vec3.z, this.getExplosions());
         } else {

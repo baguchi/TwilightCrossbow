@@ -3,12 +3,16 @@ package baguchi.twilight_crossbow;
 import baguchi.twilight_crossbow.init.ModEntities;
 import baguchi.twilight_crossbow.init.ModItems;
 import baguchi.twilight_crossbow.init.ModRecipes;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import twilightforest.init.TFCreativeTabs;
+
+import java.util.Locale;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(TwilightCrossBow.MODID)
@@ -48,4 +52,15 @@ public class TwilightCrossBow {
         }
     }
 
+    public static Identifier prefix(String name) {
+        return Identifier.fromNamespaceAndPath(TwilightCrossBow.MODID, name.toLowerCase(Locale.ROOT));
+    }
+
+    public static String prefix(ResourceKey<?> key) {
+        return prefix(key.identifier());
+    }
+
+    public static String prefix(Identifier key) {
+        return key.getNamespace() + "/" + key.getPath();
+    }
 }

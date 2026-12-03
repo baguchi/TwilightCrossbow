@@ -4,9 +4,9 @@ import baguchi.twilight_crossbow.entity.SeekerFireworkRocketEntity;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.FireworkRocketEntity;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -46,10 +46,6 @@ public class EnderCrossbowItem extends CrossbowItem {
         }
     }
 
-    @Override
-    public boolean isValidRepairItem(ItemStack toRepair, ItemStack repairWith) {
-        return repairWith.is(Items.ENDER_PEARL);
-    }
 
     @Override
     public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {

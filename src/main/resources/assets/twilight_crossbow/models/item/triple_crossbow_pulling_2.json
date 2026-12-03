@@ -1,6 +1,0 @@
-{
-  "parent": "item/crossbow",
-  "textures": {
-    "layer0": "twilight_crossbow:item/triple_crossbow_pulling_2"
-  }
-}

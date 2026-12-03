@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:ender_pearl",
+  "base": "twilightforest:ender_bow",
+  "result": {
+    "id": "twilight_crossbow:ender_crossbow"
+  },
+  "template": "twilight_crossbow:crossbow_upgrade_smithing_template"
+}

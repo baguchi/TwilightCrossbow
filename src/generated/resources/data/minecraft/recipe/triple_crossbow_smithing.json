@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:gold_ingot",
+  "base": "twilightforest:triple_bow",
+  "result": {
+    "id": "twilight_crossbow:triple_crossbow"
+  },
+  "template": "twilight_crossbow:crossbow_upgrade_smithing_template"
+}

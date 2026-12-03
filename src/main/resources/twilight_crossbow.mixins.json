@@ -3,7 +3,6 @@
   "package": "baguchi.twilight_crossbow.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "CrossbowItemMixin",
     "SnowGuardianMixin"
   ],
   "injectors": {
@@ -11,7 +10,7 @@
   },
   "minVersion": "0.8",
   "client": [
-    "client.HumanoidModelMixin",
-    "client.ItemInHandRendererMixin"
+    "client.ItemInHandRendererMixin",
+    "client.SnowGuardianRendererMixin"
   ]
 }

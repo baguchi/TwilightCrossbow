@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:ice",
+  "base": "twilightforest:ice_bow",
+  "result": {
+    "id": "twilight_crossbow:ice_crossbow"
+  },
+  "template": "twilight_crossbow:crossbow_upgrade_smithing_template"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "twilightforest:steeleaf_ingot",
+  "base": "twilightforest:seeker_bow",
+  "result": {
+    "id": "twilight_crossbow:seeker_crossbow"
+  },
+  "template": "twilight_crossbow:crossbow_upgrade_smithing_template"
+}

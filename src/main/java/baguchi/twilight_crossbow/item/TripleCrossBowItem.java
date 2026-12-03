@@ -2,11 +2,9 @@ package baguchi.twilight_crossbow.item;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Item;
@@ -31,18 +29,14 @@ public class TripleCrossBowItem extends CrossbowItem {
     }
 
     @Override
-    public void releaseUsing(ItemStack stack, Level level, LivingEntity entityLiving, int timeLeft) {
-        int i = this.getUseDuration(stack, entityLiving) - timeLeft;
-        float f = getPowerForTime(i, stack, entityLiving);
-        if (f >= 1.0F && !isCharged(stack) && tryLoadProjectiles(entityLiving, stack)) {
-            ChargingSounds crossbowitem$chargingsounds = this.getChargingSounds(stack);
-            crossbowitem$chargingsounds.end().ifPresent((p_352852_) -> level.playSound((Player)null, entityLiving.getX(), entityLiving.getY(), entityLiving.getZ(), (SoundEvent)p_352852_.value(), entityLiving.getSoundSource(), 1.0F, 1.0F / (level.getRandom().nextFloat() * 0.5F + 1.0F) + 0.2F));
-        }
-
+    public boolean releaseUsing(ItemStack itemStack, Level level, LivingEntity entity, int remainingTime) {
+        int timeHeld = this.getUseDuration(itemStack, entity) - remainingTime;
+        return getPowerForTime(timeHeld, itemStack, entity) >= 1.0F && isCharged(itemStack);
     }
 
+
     ChargingSounds getChargingSounds(ItemStack stack) {
-        return (ChargingSounds)EnchantmentHelper.pickHighestLevel(stack, EnchantmentEffectComponents.CROSSBOW_CHARGING_SOUNDS).orElse(DEFAULT_SOUNDS);
+        return EnchantmentHelper.pickHighestLevel(stack, EnchantmentEffectComponents.CROSSBOW_CHARGING_SOUNDS).orElse(DEFAULT_SOUNDS);
     }
 
     private static float getPowerForTime(int timeLeft, ItemStack stack, LivingEntity shooter) {
@@ -60,8 +54,7 @@ public class TripleCrossBowItem extends CrossbowItem {
         } else {
             Level var5 = shooter.level();
             int var10000;
-            if (var5 instanceof ServerLevel) {
-                ServerLevel serverlevel = (ServerLevel)var5;
+            if (var5 instanceof ServerLevel serverlevel) {
                 var10000 = EnchantmentHelper.processProjectileCount(serverlevel, weapon, shooter, 1);
             } else {
                 var10000 = 1;
@@ -86,7 +79,7 @@ public class TripleCrossBowItem extends CrossbowItem {
     private static boolean tryLoadProjectiles(LivingEntity shooter, ItemStack crossbowStack) {
         List<ItemStack> list = draw(crossbowStack, shooter.getProjectile(crossbowStack), shooter);
         if (!list.isEmpty()) {
-            crossbowStack.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.of(list));
+            crossbowStack.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.ofNonEmpty(list));
             return true;
         } else {
             return false;
@@ -118,7 +111,7 @@ public class TripleCrossBowItem extends CrossbowItem {
                 Projectile projectile = this.createProjectile(level, shooter, weapon, itemstack, isCrit);
                 this.shootProjectile(shooter, projectile, i, velocity, inaccuracy, f4, target);
                 level.addFreshEntity(projectile);
-                weapon.hurtAndBreak(this.getDurabilityUse(itemstack), shooter, LivingEntity.getSlotForHand(hand));
+                weapon.hurtAndBreak(this.getDurabilityUse(itemstack), shooter, hand);
                 if (weapon.isEmpty()) {
                     break;
                 }

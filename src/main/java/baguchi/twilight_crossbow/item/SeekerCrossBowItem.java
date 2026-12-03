@@ -3,15 +3,14 @@ package baguchi.twilight_crossbow.item;
 import baguchi.twilight_crossbow.entity.SeekerFireworkRocketEntity;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import twilightforest.entity.projectile.SeekerArrow;
-import twilightforest.util.TFToolMaterials;
 
 public class SeekerCrossBowItem extends CrossbowItem {
     public SeekerCrossBowItem(Item.Properties properties) {
@@ -35,11 +34,6 @@ public class SeekerCrossBowItem extends CrossbowItem {
 
             return projectile;
         }
-    }
-
-    @Override
-    public boolean isValidRepairItem(ItemStack toRepair, ItemStack repairWith) {
-        return TFToolMaterials.STEELEAF.getRepairIngredient().test(repairWith);
     }
 
     @Override
